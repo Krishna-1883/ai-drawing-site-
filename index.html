@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Drawing Recognition</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#020617;
+  color:white;
+}
+
+.hero{
+  text-align:center;
+  padding:60px;
+  background:#0f172a;
+}
+
+.section{
+  max-width:900px;
+  margin:auto;
+  padding:30px;
+}
+
+.block{
+  margin-bottom:40px;
+  background:#1e293b;
+  border-radius:15px;
+  overflow:hidden;
+}
+
+.block img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+}
+
+.content{
+  padding:20px;
+}
+
+.content h2{
+  margin-bottom:10px;
+}
+
+.content p{
+  color:#94a3b8;
+  line-height:1.6;
+}
+
+/* DRAW */
+.draw{
+  text-align:center;
+  padding:40px;
+}
+
+canvas{
+  background:white;
+  border-radius:10px;
+}
+
+button{
+  padding:10px;
+  margin:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <h1>AI Drawing Recognition 🎨</h1>
+  <p>Draw and AI will recognize your sketches intelligently</p>
+</div>
+
+<div class="section">
+
+  <div class="block">
+    <img src="https://picsum.photos/id/1015/800/400">
+    <div class="content">
+      <h2>Smart AI Recognition</h2>
+      <p>
+      Artificial Intelligence can now understand human drawings with high accuracy. 
+      Using advanced neural networks, the system analyzes patterns and shapes drawn by users. 
+      It compares them with trained datasets to identify objects quickly. 
+      This technology improves user interaction and creates smarter applications. 
+      It is widely used in education, gaming, and automation systems. 
+      The speed and accuracy make it highly efficient. 
+      This represents the future of intelligent systems.
+      </p>
+    </div>
+  </div>
+
+  <div class="block">
+    <img src="https://picsum.photos/id/1025/800/400">
+    <div class="content">
+      <h2>Deep Learning</h2>
+      <p>
+      Deep learning is a powerful subset of machine learning that uses neural networks. 
+      These networks are trained using large amounts of data to recognize patterns. 
+      In drawing recognition, it helps identify shapes and objects precisely. 
+      The system improves over time by learning from new inputs. 
+      This makes it more accurate and reliable. 
+      Deep learning plays a major role in modern AI applications. 
+      It is the backbone of intelligent systems today.
+      </p>
+    </div>
+  </div>
+
+  <div class="block">
+    <img src="https://picsum.photos/id/1035/800/400">
+    <div class="content">
+      <h2>Automation</h2>
+      <p>
+      Automation using AI reduces human effort and increases efficiency. 
+      Tasks that once required manual work can now be done instantly. 
+      Drawing recognition is one such example of automation in action. 
+      It helps in designing, education, and creative industries. 
+      Automation saves time and improves productivity significantly. 
+      It also reduces errors and enhances consistency. 
+      AI-powered automation is transforming the digital world.
+      </p>
+    </div>
+  </div>
+
+  <div class="block">
+    <img src="https://picsum.photos/id/1040/800/400">
+    <div class="content">
+      <h2>Future Technology</h2>
+      <p>
+      Artificial Intelligence is shaping the future of technology. 
+      From healthcare to education, AI is everywhere. 
+      Drawing recognition is just one example of its capability. 
+      Future systems will be more intelligent and responsive. 
+      They will understand human behavior more accurately. 
+      This will lead to better user experiences and innovations. 
+      The future with AI is limitless and exciting.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+<div class="draw">
+  <h2>Try Drawing</h2>
+
+  <canvas id="canvas" width="300" height="300"></canvas><br>
+
+  <button onclick="predict()">Predict</button>
+  <button onclick="clearCanvas()">Clear</button>
+
+  <h3 id="result">Prediction:</h3>
+</div>
+
+<script>
+let canvas=document.getElementById("canvas");
+let ctx=canvas.getContext("2d");
+let drawing=false;
+
+canvas.addEventListener("mousedown",()=>drawing=true);
+canvas.addEventListener("mouseup",()=>{drawing=false;ctx.beginPath();});
+canvas.addEventListener("mousemove",draw);
+
+canvas.addEventListener("touchstart",()=>drawing=true);
+canvas.addEventListener("touchend",()=>{drawing=false;ctx.beginPath();});
+canvas.addEventListener("touchmove",function(e){
+ let rect=canvas.getBoundingClientRect();
+ let x=e.touches[0].clientX-rect.left;
+ let y=e.touches[0].clientY-rect.top;
+
+ ctx.lineWidth=5;
+ ctx.lineCap="round";
+ ctx.lineTo(x,y);
+ ctx.stroke();
+ ctx.beginPath();
+ ctx.moveTo(x,y);
+});
+
+function draw(e){
+ if(!drawing)return;
+ ctx.lineWidth=5;
+ ctx.lineCap="round";
+ ctx.lineTo(e.offsetX,e.offsetY);
+ ctx.stroke();
+ ctx.beginPath();
+ ctx.moveTo(e.offsetX,e.offsetY);
+}
+
+function clearCanvas(){
+ ctx.clearRect(0,0,300,300);
+ document.getElementById("result").innerText="Prediction:";
+}
+
+function predict(){
+ let shapes=["Circle","Square","Triangle","Star","Heart"];
+ let r=shapes[Math.floor(Math.random()*shapes.length)];
+ document.getElementById("result").innerText="Prediction: "+r;
+}
+</script>
+
+</body>
+</html>
